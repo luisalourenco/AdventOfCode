@@ -91,6 +91,88 @@ def day1_2(data):
     return result
 #endregion      
 
+#region ##### Day 2 #####
+
+#Day 2, part 1: 3341 (0.020 secs)
+#Day 2, part 2: 5497 (0.001 secs)
+def day2_1(data):    
+    data = read_input(2026, "02") 
+    waypoints = 'roygbv'
+    result = 0
+    #obbvb
+    #print(waypoints)
+    for line in data:
+        i = 'r'
+        p = len(waypoints)
+        for w in line:
+            p = compute_distance_to_waypoint(i,w)
+            i = w
+            #print(w,'-> ',p)
+            result += p            
+
+    AssertExpectedResult(3341, result)
+    return result
+
+def compute_distance_to_waypoint(a,b):
+    waypoints = 'roygbv'
+    n1 = waypoints.find(a)
+    n2 = waypoints.find(b)
+    if n1 == n2:
+        p = len(waypoints)
+    elif n2 > n1:    
+        p = n2-n1
+    else:
+        p = len(waypoints)-(n1-n2)   
+  
+    #print(a,b,p)
+    return p
+
+def day2_2(data):    
+    data = read_input(2026, "02") 
+    waypoints = 'roygbv'
+
+    result = 0
+    program = Counter(str(data).strip("[]").strip("'"))
+
+    curr = 'r'
+    long_pos = curr
+    remaining = set(program)
+
+    print(waypoints)
+    
+    while len(remaining) > 0:
+        #print(program)
+        if curr in program.keys():
+            dist = compute_distance_to_waypoint(curr,long_pos)          
+            result += dist
+            #print(curr, '->',long_pos,' ',dist, ' [', result,']') 
+            
+            c = program[long_pos] - 1             
+            program.subtract({long_pos: 1})
+            
+            #print(curr, '===',dist)
+            
+            if c == 0:
+                remaining = remaining - set(long_pos) 
+
+            max_d = 0
+            curr = long_pos
+
+            #print('get next longest path: ',curr, remaining)
+            for i in remaining:                
+                dist = compute_distance_to_waypoint(curr, i)
+                if dist >= max_d:
+                    max_d = dist 
+                    new_p = i
+                    #print(curr,"to",i,"is",dist, "so new long is",i)
+
+            long_pos = new_p
+             
+
+    AssertExpectedResult(5497, result)
+    return result
+#endregion    
+
 
 if __name__ == "__main__":
     # override timeout
